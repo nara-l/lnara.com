@@ -1,0 +1,41 @@
+---
+import { getEntryPath } from "@/utils/entryPaths";
+import { getHomeEntries } from "@/utils/homeEntries";
+
+const { essays, notes } = await getHomeEntries();
+const columns = [
+  { title: "Recent essays", href: "/posts/", items: essays.slice(1, 4) },
+  { title: "Recent notes", href: "/notes/", items: notes.slice(0, 3) },
+];
+---
+
+<div class="grid gap-10 sm:grid-cols-2">
+  {
+    columns.map(column => (
+      <div>
+        <div class="mb-4 flex items-baseline justify-between gap-4">
+          <h2 class="text-xl font-semibold">{column.title}</h2>
+          <a
+            href={column.href}
+            aria-label={`All ${column.title.replace("Recent ", "")}`}
+            class="text-accent underline-offset-4 hover:underline"
+          >
+            all
+          </a>
+        </div>
+        <ul class="space-y-3">
+          {column.items.map(item => (
+            <li>
+              <a
+                href={getEntryPath(item)}
+                class="text-lg leading-snug underline-offset-4 hover:text-accent hover:underline"
+              >
+                {item.data.title}
+              </a>
+            </li>
+          ))}
+        </ul>
+      </div>
+    ))
+  }
+</div>

@@ -72,7 +72,7 @@ People keep saying software is solved now, and what they usually mean is that ge
 
 ## 7. Memory is not chronology
 
-Last December, before memory became a real product feature, I wrote something called Gods with Amnesia. The contradiction back then was that these systems seemed almost limitless in what they could discuss, and yet every new conversation erased the relationship.
+Last December, before memory became a real product feature, I wrote something called [Gods with Amnesia](/posts/gods-with-amnesia/). The contradiction back then was that these systems seemed almost limitless in what they could discuss, and yet every new conversation erased the relationship.
 
 The companies have made real progress on that. Preferences, projects, and details now carry across conversations. The amnesia is no longer complete.
 

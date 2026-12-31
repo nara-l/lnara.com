@@ -1,0 +1,24 @@
+---
+const links = [
+  ["About", "/about/"],
+  ["Essays", "/posts/"],
+  ["Notes", "/notes/"],
+  ["Topics", "/tags/"],
+  ["Life", "/tags/life/"],
+  ["CV", "/lawrence-njie-litumbe-resume-2026.pdf"],
+  [
+    "Subscribe",
+    "mailto:lawrence.nara@gmail.com?subject=Subscribe%20me%20to%20lnara.com&body=Please%20add%20me%20to%20the%20lnara.com%20reading%20list.",
+  ],
+];
+---
+
+<nav aria-label="Homepage" class="flex flex-wrap gap-x-5 gap-y-1 text-base">
+  {
+    links.map(([label, href]) => (
+      <a href={href} class="py-2 underline-offset-4 hover:underline">
+        {label}
+      </a>
+    ))
+  }
+</nav>

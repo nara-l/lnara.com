@@ -25,13 +25,14 @@ const {
 } = Astro.props;
 
 /* ========== Formatted Datetime ========== */
-const isModified = modDatetime && modDatetime > pubDatetime;
+const tz = postTimezone || SITE.timezone;
+const format = "D MMM, YYYY"; // e.g., '22 Mar, 2025'
 
-const datetime = dayjs(isModified ? modDatetime : pubDatetime).tz(
-  postTimezone || SITE.timezone
-);
+const published = dayjs(pubDatetime).tz(tz);
+const modified = modDatetime ? dayjs(modDatetime).tz(tz) : null;
 
-const date = datetime.format("D MMM, YYYY"); // e.g., '22 Mar, 2025'
+// Show the update only when it falls on a later day than publication.
+const isModified = modified !== null && modified.isAfter(published, "day");
 ---
 
 <div class:list={["flex items-center gap-x-2 font-mono opacity-80", className]}>
@@ -41,15 +42,22 @@ const date = datetime.format("D MMM, YYYY"); // e.g., '22 Mar, 2025'
       { "scale-90": size === "sm" },
     ]}
   />
-  {
-    isModified && (
-      <span class:list={["text-sm", { "sm:text-base": size === "lg" }]}>
-        Updated:
-      </span>
-    )
-  }
-  <time
-    class:list={["text-sm", { "sm:text-base": size === "lg" }]}
-    datetime={datetime.toISOString()}>{date}</time
+  <span
+    class:list={[
+      "flex flex-wrap gap-x-2 text-sm",
+      { "sm:text-base": size === "lg" },
+    ]}
   >
+    <time datetime={published.toISOString()}>{published.format(format)}</time>
+    {
+      isModified && (
+        <span>
+          · Updated{" "}
+          <time datetime={modified.toISOString()}>
+            {modified.format(format)}
+          </time>
+        </span>
+      )
+    }
+  </span>
 </div>
